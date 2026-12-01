@@ -5,6 +5,7 @@
 
 pub mod error;
 pub mod ids;
+pub mod pairing;
 pub mod tool;
 pub mod ws;
 

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnrollFinishResponse",
+  "description": "Seconde passe, hub vers client : la charge utile chiffrée dans l'AEAD dérivé\ndu PAKE — jamais en clair sur le fil (ADR-069 v2 §4). Le plaintext est un\ndocument JSON [`EnrollFinishPayload`].",
+  "type": "object",
+  "properties": {
+    "confirmation": {
+      "description": "Confirmation de clé du hub, à vérifier avant de déchiffrer.",
+      "$ref": "#/$defs/KeyConfirmation"
+    },
+    "encrypted_payload": {
+      "description": "Nonce et chiffré AEAD selon le cadrage de l'émetteur (hexadécimale bornée).",
+      "$ref": "#/$defs/EncryptedPayload"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "confirmation",
+    "encrypted_payload"
+  ],
+  "$defs": {
+    "EncryptedPayload": {
+      "description": "Charge AEAD de fin d'enrôlement, nonce compris selon le cadrage choisi par\nl'émetteur ; le document JSON en clair y est petit (credential, CA, identifiants).",
+      "type": "string",
+      "maxLength": 16384,
+      "minLength": 48,
+      "pattern": "^([0-9a-f]{2})+$"
+    },
+    "KeyConfirmation": {
+      "description": "Confirmation de clé d'une passe (sortie de HMAC — 32 octets en SHA-256).",
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 64,
+      "pattern": "^([0-9a-f]{2})+$"
+    }
+  }
+}
