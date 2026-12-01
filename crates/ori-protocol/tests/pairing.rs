@@ -153,7 +153,6 @@ fn a_start_request_round_trips_and_rejects_unknown_fields() {
     let request = EnrollStartRequest {
         pake_message: pake_message(),
         supported_credential_kinds: vec![CredentialKind::OriM1],
-        machine_name: MachineName::parse("PC du bureau").unwrap(),
     };
     let json = serde_json::to_string(&request).unwrap();
     assert!(json.contains("supported_credential_kinds"));
@@ -178,6 +177,7 @@ fn both_passes_round_trip() {
 
     let finish = EnrollFinishRequest {
         confirmation: confirmation(),
+        machine_name: MachineName::parse("PC du bureau").unwrap(),
     };
     let json = serde_json::to_string(&finish).unwrap();
     assert_eq!(
@@ -240,7 +240,7 @@ fn an_unknown_credential_kind_is_tolerated_in_negotiation() {
     // négociation d'ADR-071 est lettre morte.
     let json = r#"{"pake_message":""#.to_owned()
         + &"ab".repeat(32)
-        + r#"","supported_credential_kinds":["ori_m2","ori_m1"],"machine_name":"PC"}"#;
+        + r#"","supported_credential_kinds":["ori_m2","ori_m1"]}"#;
     let request: EnrollStartRequest = serde_json::from_str(&json).unwrap();
     assert_eq!(
         request.supported_credential_kinds,

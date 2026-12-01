@@ -1,17 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "EnrollFinishRequest",
-  "description": "Seconde passe, client vers hub : confirmation de clé prouvant la dérivation.",
+  "description": "Seconde passe, client vers hub : confirmation de clé prouvant la dérivation\net nom d'affichage demandé — la machine n'existe qu'à partir d'ici.",
   "type": "object",
   "properties": {
     "confirmation": {
       "description": "Confirmation de clé du client (hexadécimale bornée).",
       "$ref": "#/$defs/KeyConfirmation"
+    },
+    "machine_name": {
+      "description": "Nom d'affichage demandé pour la machine.",
+      "$ref": "#/$defs/MachineName"
     }
   },
   "additionalProperties": false,
   "required": [
-    "confirmation"
+    "confirmation",
+    "machine_name"
   ],
   "$defs": {
     "KeyConfirmation": {
@@ -20,6 +25,13 @@
       "maxLength": 128,
       "minLength": 64,
       "pattern": "^([0-9a-f]{2})+$"
+    },
+    "MachineName": {
+      "description": "Nom d'affichage de la machine (« PC du bureau »), choisi à l'enrôlement et\néditable côté hub — jamais une donnée de confiance (auto-déclaré, ADR-069 §5).",
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[^\u0000-\u001f-]+$"
     }
   }
 }
