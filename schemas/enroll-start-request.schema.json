@@ -1,13 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "EnrollStartRequest",
-  "description": "Première passe, client vers hub : message public SPAKE2, families de\ncredential supportées et nom d'affichage demandé.",
+  "description": "Première passe, client vers hub : message public PAKE et familles de\ncredential supportées — purement cryptographique, rien à retenir côté hub.",
   "type": "object",
   "properties": {
-    "machine_name": {
-      "description": "Nom d'affichage demandé pour la machine.",
-      "$ref": "#/$defs/MachineName"
-    },
     "pake_message": {
       "description": "Message public PAKE du client (hexadécimale bornée).",
       "$ref": "#/$defs/PakeMessage"
@@ -23,8 +19,7 @@
   "additionalProperties": false,
   "required": [
     "pake_message",
-    "supported_credential_kinds",
-    "machine_name"
+    "supported_credential_kinds"
   ],
   "$defs": {
     "CredentialKind": {
@@ -41,13 +36,6 @@
           "const": "unknown"
         }
       ]
-    },
-    "MachineName": {
-      "description": "Nom d'affichage de la machine (« PC du bureau »), choisi à l'enrôlement et\néditable côté hub — jamais une donnée de confiance (auto-déclaré, ADR-069 §5).",
-      "type": "string",
-      "maxLength": 64,
-      "minLength": 1,
-      "pattern": "^[^\u0000-\u001f-]+$"
     },
     "PakeMessage": {
       "description": "Message public SPAKE2 d'une passe (point compressé du groupe — 32 octets\nsur Curve25519, 33 sur P-256 ; la borne laisse la place à la suite retenue).",
