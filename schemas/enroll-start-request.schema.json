@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnrollStartRequest",
+  "description": "Première passe, client vers hub : message public SPAKE2, families de\ncredential supportées et nom d'affichage demandé.",
+  "type": "object",
+  "properties": {
+    "machine_name": {
+      "description": "Nom d'affichage demandé pour la machine.",
+      "$ref": "#/$defs/MachineName"
+    },
+    "pake_message": {
+      "description": "Message public PAKE du client (hexadécimale bornée).",
+      "$ref": "#/$defs/PakeMessage"
+    },
+    "supported_credential_kinds": {
+      "description": "Familles de credential que le client sait recevoir, par préférence.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CredentialKind"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "pake_message",
+    "supported_credential_kinds",
+    "machine_name"
+  ],
+  "$defs": {
+    "CredentialKind": {
+      "description": "Famille de credential machine négociée à l'enrôlement (ADR-071) : la\nnégociation existe dès la v1 pour introduire `ori_m2` (certificat client)\nsans rupture. Non exhaustive — un client doit survivre à un kind inconnu.",
+      "oneOf": [
+        {
+          "description": "Bearer opaque `ori_m1_…` — seule famille implémentée en v1.",
+          "type": "string",
+          "const": "ori_m1"
+        },
+        {
+          "description": "Famille inconnue de cette version du protocole : tolérée dans la\nnégociation — sinon un client offrant `ori_m2` avec repli `ori_m1`\nverrait sa requête entière rejetée au lieu d'utiliser le repli.\nJamais choisie ni émise par le hub.",
+          "type": "string",
+          "const": "unknown"
+        }
+      ]
+    },
+    "MachineName": {
+      "description": "Nom d'affichage de la machine (« PC du bureau »), choisi à l'enrôlement et\néditable côté hub — jamais une donnée de confiance (auto-déclaré, ADR-069 §5).",
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[^\u0000-\u001f-]+$"
+    },
+    "PakeMessage": {
+      "description": "Message public SPAKE2 d'une passe (point compressé du groupe — 32 octets\nsur Curve25519, 33 sur P-256 ; la borne laisse la place à la suite retenue).",
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 64,
+      "pattern": "^([0-9a-f]{2})+$"
+    }
+  }
+}

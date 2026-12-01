@@ -34,6 +34,8 @@ uuid_id!(
     ClientMessageId,
     /// Identifiant de requête propagé du client au plugin (ADR-010).
     RequestId,
+    /// Identifiant d'une machine enrôlée (ADR-069).
+    MachineId,
 );
 
 /// Numéro d'événement, croissant par conversation, utilisé pour la reprise (`resume`, D44).

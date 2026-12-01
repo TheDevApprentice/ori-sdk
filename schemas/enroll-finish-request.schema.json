@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnrollFinishRequest",
+  "description": "Seconde passe, client vers hub : confirmation de clé prouvant la dérivation.",
+  "type": "object",
+  "properties": {
+    "confirmation": {
+      "description": "Confirmation de clé du client (hexadécimale bornée).",
+      "$ref": "#/$defs/KeyConfirmation"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "confirmation"
+  ],
+  "$defs": {
+    "KeyConfirmation": {
+      "description": "Confirmation de clé d'une passe (sortie de HMAC — 32 octets en SHA-256).",
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 64,
+      "pattern": "^([0-9a-f]{2})+$"
+    }
+  }
+}

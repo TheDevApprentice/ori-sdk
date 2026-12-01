@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnrollFinishPayload",
+  "description": "Document JSON en clair à l'intérieur de l'AEAD finale : l'attestation\ncomplète de la machine fraîchement enrôlée.",
+  "type": "object",
+  "properties": {
+    "ca_certificate_pem": {
+      "description": "Certificat PEM de la CA de l'instance — livré **dans** le canal PAKE,\njamais pris d'une poignée de main non vérifiée (ADR-069 v2 §1).",
+      "type": "string"
+    },
+    "credential": {
+      "description": "Credential machine — **secret** : type `Secret` côté implémentation,\njamais dans un journal, un `Debug` ou une variable d'environnement.",
+      "type": "string"
+    },
+    "credential_kind": {
+      "description": "Famille de credential retenue par le hub parmi celles annoncées.",
+      "$ref": "#/$defs/CredentialKind"
+    },
+    "machine_id": {
+      "description": "Identifiant attribué à la machine.",
+      "$ref": "#/$defs/MachineId"
+    },
+    "risk_ceiling": {
+      "description": "Plafond de risque choisi par la personne à la génération du code\n(ADR-072) — informatif côté machine : le hub applique, toujours.",
+      "$ref": "#/$defs/Risk"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "credential",
+    "credential_kind",
+    "machine_id",
+    "ca_certificate_pem",
+    "risk_ceiling"
+  ],
+  "$defs": {
+    "CredentialKind": {
+      "description": "Famille de credential machine négociée à l'enrôlement (ADR-071) : la\nnégociation existe dès la v1 pour introduire `ori_m2` (certificat client)\nsans rupture. Non exhaustive — un client doit survivre à un kind inconnu.",
+      "oneOf": [
+        {
+          "description": "Bearer opaque `ori_m1_…` — seule famille implémentée en v1.",
+          "type": "string",
+          "const": "ori_m1"
+        },
+        {
+          "description": "Famille inconnue de cette version du protocole : tolérée dans la\nnégociation — sinon un client offrant `ori_m2` avec repli `ori_m1`\nverrait sa requête entière rejetée au lieu d'utiliser le repli.\nJamais choisie ni émise par le hub.",
+          "type": "string",
+          "const": "unknown"
+        }
+      ]
+    },
+    "MachineId": {
+      "description": "Identifiant d'une machine enrôlée (ADR-069).",
+      "type": "string",
+      "format": "uuid"
+    },
+    "Risk": {
+      "description": "Nature déclarée de l'outil ; un minimum que le hub peut durcir, jamais assouplir (dossier technique §5.4).",
+      "oneOf": [
+        {
+          "description": "Lecture sans effet.",
+          "type": "string",
+          "const": "read"
+        },
+        {
+          "description": "Écriture réversible.",
+          "type": "string",
+          "const": "write_reversible"
+        },
+        {
+          "description": "Écriture destructive.",
+          "type": "string",
+          "const": "write_destructive"
+        },
+        {
+          "description": "Action physique sur un appareil.",
+          "type": "string",
+          "const": "physical"
+        }
+      ]
+    }
+  }
+}

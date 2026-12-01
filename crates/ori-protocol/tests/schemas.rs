@@ -6,6 +6,10 @@
 use std::path::PathBuf;
 
 use ori_protocol::error::ErrorBody;
+use ori_protocol::pairing::{
+    EnrollFinishPayload, EnrollFinishRequest, EnrollFinishResponse, EnrollStartRequest,
+    EnrollStartResponse,
+};
 use ori_protocol::tool::{ToolCall, ToolDescriptor, ToolResult};
 use ori_protocol::ws::{ClientMessage, ServerMessage};
 use schemars::{Schema, schema_for};
@@ -18,6 +22,11 @@ fn generated() -> Vec<(&'static str, Schema)> {
         ("tool-descriptor", schema_for!(ToolDescriptor)),
         ("tool-call", schema_for!(ToolCall)),
         ("tool-result", schema_for!(ToolResult)),
+        ("enroll-start-request", schema_for!(EnrollStartRequest)),
+        ("enroll-start-response", schema_for!(EnrollStartResponse)),
+        ("enroll-finish-request", schema_for!(EnrollFinishRequest)),
+        ("enroll-finish-response", schema_for!(EnrollFinishResponse)),
+        ("enroll-finish-payload", schema_for!(EnrollFinishPayload)),
     ]
 }
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnrollStartResponse",
+  "description": "Première passe, hub vers client : message public SPAKE2 du hub. Toujours\nprésent, même sans code actif — un PAKE factice à secret jetable produit\nexactement cette forme (pas d'oracle, ADR-069 v2 §4).",
+  "type": "object",
+  "properties": {
+    "pake_message": {
+      "description": "Message public PAKE du hub (hexadécimale bornée).",
+      "$ref": "#/$defs/PakeMessage"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "pake_message"
+  ],
+  "$defs": {
+    "PakeMessage": {
+      "description": "Message public SPAKE2 d'une passe (point compressé du groupe — 32 octets\nsur Curve25519, 33 sur P-256 ; la borne laisse la place à la suite retenue).",
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 64,
+      "pattern": "^([0-9a-f]{2})+$"
+    }
+  }
+}
