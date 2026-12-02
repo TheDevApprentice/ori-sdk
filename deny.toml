@@ -4,6 +4,14 @@ all-features = true
 
 [advisories]
 yanked = "deny"
+ignore = [
+    # spake2 0.4 tire curve25519-dalek 4.1.3 : la vulnérabilité ne touche que le
+    # backend AVX-512, qui pour toute la branche 4.x exige un compilateur NIGHTLY
+    # (sélection à l'exécution). Nous compilons en stable — ce backend ne peut pas
+    # physiquement entrer dans nos binaires ; les autres backends sont sains.
+    # À retirer si spake2 0.5 stable sort avec dalek >= 5.1.
+    "RUSTSEC-2026-0620",
+]
 
 [licenses]
 # D67 : licences autorisées par défaut. GPL, AGPL, LGPL et licences inconnues refusées (D68).

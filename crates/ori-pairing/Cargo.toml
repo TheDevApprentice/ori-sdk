@@ -1,0 +1,22 @@
+[package]
+name = "ori-pairing"
+version.workspace = true
+description = "Construction cryptographique de l'appairage machine d'ORI (ADR-069 v2) : SPAKE2, confirmations HMAC, charge scellée — rôles client et serveur."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc"] }
+getrandom = "=0.4.3"
+hmac = "=0.13.0"
+sha2 = "=0.11.1"
+spake2 = "=0.4.0"
+thiserror = "=2.0.21"
+zeroize = "=1.9.2"
+ori-protocol = { version = ">=0.0.0", path = "../ori-protocol" }
+
+[lints]
+workspace = true

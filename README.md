@@ -10,6 +10,7 @@ contrat de messages, catalogue signé et skills publiques.
 | Dossier | Rôle |
 |---|---|
 | `crates/ori-protocol` | **Source unique du contrat** : messages WebSocket, appels d'outils, niveaux de risque, codes d'erreur stables. Ne dépend d'aucune autre crate |
+| `crates/ori-pairing` | **Appairage machine** : construction cryptographique du handshake (SPAKE2, confirmations HMAC, charge scellée) — rôles client et serveur, implémentation de référence de la spec `ori-protocol::pairing` |
 | `schemas/` | JSON Schema **générés** depuis `ori-protocol` — jamais édités à la main |
 | `catalog/` | catalogue **signé** (minisign/Ed25519) : serveurs MCP épinglés par `image@sha256`, skills publiques, révocations — `fail-closed` |
 | `skills/` | skills publiques au format `SKILL.md` (agentskills.io) |
